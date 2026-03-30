@@ -174,6 +174,9 @@
       .anim-scale-reveal { animation: scaleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; animation-timeline: view(); animation-range: entry 20% cover 40%; }
       @keyframes chartGrow { from { height: 0; } to { height: var(--h); } }
       .anim-chart-bar-new { animation: chartGrow 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; height: 0; }
+      /* Bar load animation (width) */
+      @keyframes barLoad { from { width: 0; } to { width: var(--bar-w); } }
+      .bar-load { width: 0; animation: barLoad 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
       /* Border Gradient */
       [style*="--border-gradient"]::before {
         content: "";
@@ -352,99 +355,170 @@
               <div id="dashboard-flipper" class="relative w-full" style="transform-style: preserve-3d; will-change: transform;">
                 <!-- Content Wrapper -->
                 <div id="dashboard-content" class="relative rounded-2xl border backdrop-blur-xl shadow-2xl overflow-hidden ring-1 transition-all duration-300 border-gray-200/60 bg-white/40 ring-black/5" style="filter: brightness(1) blur(0px);">
-                  <div class="h-11 border-b flex items-center px-4 gap-4 bg-gradient-to-r border-gray-100/60 from-gray-50/80 to-white/80">
-                    <div class="flex gap-2">
-                      <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F57] border border-[#E0443E]/30"></div>
-                      <div class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E] border border-[#D89E24]/30"></div>
-                      <div class="w-2.5 h-2.5 rounded-full bg-[#28C840] border border-[#1AAB29]/30"></div>
+                  <!-- Chrome bar -->
+                  <div class="h-11 border-b flex items-center px-4 gap-3 bg-white border-gray-100">
+                    <div class="flex gap-1.5">
+                      <div class="w-3 h-3 rounded-full bg-[#FF5F57]"></div>
+                      <div class="w-3 h-3 rounded-full bg-[#FEBC2E]"></div>
+                      <div class="w-3 h-3 rounded-full bg-[#28C840]"></div>
                     </div>
+                    <!-- Logo -->
+                    <div class="flex items-center gap-0.5 ml-1">
+                      <div class="w-6 h-6 rounded-md bg-[#1d1d1f] flex items-center justify-center text-[#c1fe72] font-bold text-xs leading-none">g</div>
+                      <span class="text-[#c1fe72] font-bold text-base leading-none -ml-0.5">.</span>
+                    </div>
+                    <!-- Hotel picker -->
                     <div class="flex-1 flex justify-center">
-                      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-medium shadow-sm bg-white/60 border-gray-200/50 text-gray-400">
-                        <iconify-icon icon="solar:lock-password-linear"></iconify-icon>
-                        issues.guester.io
+                      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-gray-200 text-xs text-gray-600 font-medium bg-white shadow-sm">
+                        <iconify-icon icon="solar:buildings-2-linear" class="text-gray-400 text-sm"></iconify-icon>
+                        Grand Hotel Downtown
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-gray-400 text-xs"></iconify-icon>
+                      </div>
+                    </div>
+                    <!-- Right controls -->
+                    <div class="flex items-center gap-2">
+                      <div class="relative">
+                        <iconify-icon icon="solar:bell-linear" class="text-gray-400 text-base"></iconify-icon>
+                        <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                      </div>
+                      <iconify-icon icon="solar:sun-2-linear" class="text-gray-400 text-base"></iconify-icon>
+                      <div class="flex items-center gap-1.5 px-2 py-1 rounded-lg border border-gray-100 text-xs text-gray-700 font-medium">
+                        <div class="w-5 h-5 rounded-full bg-green-600 flex items-center justify-center text-white text-[10px] font-bold">JD</div>
+                        John Doe
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-gray-400 text-xs"></iconify-icon>
                       </div>
                     </div>
                   </div>
+                  <!-- Body -->
                   <div class="flex h-[400px] md:h-[520px]">
-                    <div class="w-16 md:w-60 border-r p-4 flex flex-col gap-1 hidden md:flex border-gray-100/60 bg-gray-50/40">
-                      <div class="flex items-center gap-3 px-2 py-3 mb-6">
-                        <div class="w-8 h-8 rounded-lg bg-[#1d1d1f] flex items-center justify-center shadow-lg text-white shadow-black/20">
-                          <iconify-icon icon="solar:siren-linear"></iconify-icon>
+                    <!-- Sidebar -->
+                    <div class="w-48 border-r border-gray-100 bg-white flex-col hidden md:flex">
+                      <nav class="flex-1 p-3 space-y-0.5">
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-green-50 text-green-700 text-xs font-semibold">
+                          <iconify-icon icon="solar:widget-bold" class="text-sm"></iconify-icon>
+                          Overview
                         </div>
-                        <span class="font-medium text-sm tracking-tight text-gray-800">
-                          Active Issues
-                        </span>
-                      </div>
-                      <div class="space-y-1">
-                        <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-normal text-gray-500 transition-colors cursor-pointer hover:bg-gray-100/50">
-                          <iconify-icon icon="solar:widget-linear"></iconify-icon>
-                          Dashboard
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-gray-500 cursor-pointer hover:bg-gray-50">
+                          <iconify-icon icon="solar:user-linear" class="text-sm"></iconify-icon>
+                          Guests
+                          <span class="ml-auto bg-green-100 text-green-700 px-1.5 py-0.5 rounded-full text-[10px] font-semibold">30</span>
                         </div>
-                        <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg shadow-sm border text-xs font-medium bg-white border-gray-200/50 text-gray-800">
-                          <iconify-icon icon="solar:danger-triangle-linear" class="text-red-500"></iconify-icon>
-                          Recurring Complaints
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-gray-500 cursor-pointer hover:bg-gray-50">
+                          <iconify-icon icon="solar:calendar-linear" class="text-sm"></iconify-icon>
+                          Reservations
                         </div>
-                        <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-normal text-gray-500 transition-colors cursor-pointer hover:bg-gray-100/50">
-                          <iconify-icon icon="solar:checklist-linear"></iconify-icon>
-                          Resolved
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-gray-500 cursor-pointer hover:bg-gray-50">
+                          <iconify-icon icon="solar:graph-up-linear" class="text-sm"></iconify-icon>
+                          Sales
+                        </div>
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-gray-500 cursor-pointer hover:bg-gray-50">
+                          <iconify-icon icon="solar:bag-linear" class="text-sm"></iconify-icon>
+                          My Business
+                          <iconify-icon icon="solar:alt-arrow-down-linear" class="ml-auto text-xs text-gray-400"></iconify-icon>
+                        </div>
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-gray-500 cursor-pointer hover:bg-gray-50">
+                          <iconify-icon icon="solar:chart-2-linear" class="text-sm"></iconify-icon>
+                          Competitor Pulse
+                        </div>
+                      </nav>
+                      <div class="px-3 pb-3">
+                        <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-gray-500 cursor-pointer hover:bg-gray-50">
+                          <iconify-icon icon="solar:settings-linear" class="text-sm"></iconify-icon>
+                          Settings
                         </div>
                       </div>
                     </div>
-                    <div class="flex-1 p-6 md:p-10 overflow-hidden relative flex flex-col bg-white/70">
-                      <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
-                      <div class="relative z-10 mb-8">
-                        <h3 class="text-2xl font-display font-medium text-[#1d1d1f] tracking-tight">
-                          Complaint Radar
-                        </h3>
-                        <p class="text-xs text-gray-500 mt-1 font-normal">
-                          AI identified trends needing attention.
-                        </p>
+                    <!-- Main content -->
+                    <div class="flex-1 bg-[#f3f4f0] overflow-hidden flex flex-col">
+                      <!-- Page header -->
+                      <div class="px-5 pt-4 pb-3">
+                        <h3 class="text-lg font-semibold text-gray-900 tracking-tight">Overview</h3>
+                        <p class="text-xs text-gray-400 font-normal">Welcome back! Here's your property performance at a glance.</p>
                       </div>
-                      <div class="grid grid-cols-2 gap-6 relative z-10 h-full">
-                        <div class="col-span-1 p-6 rounded-2xl border shadow-sm flex flex-col justify-between group transition-colors bg-white border-gray-100 hover:border-red-200">
-                          <div class="text-xs uppercase tracking-widest font-semibold text-gray-400 text-red-400">
-                            High Priority
+                      <!-- KPI cards -->
+                      <div class="px-5 grid grid-cols-4 gap-2.5 mb-3">
+                        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
+                          <div class="flex justify-between items-start mb-2">
+                            <div class="w-7 h-7 bg-green-50 rounded-lg flex items-center justify-center"><iconify-icon icon="solar:dollar-linear" class="text-green-600 text-sm"></iconify-icon></div>
+                            <span class="text-[10px] text-green-500 font-semibold">↗ +12.5%</span>
                           </div>
-                          <div class="text-xl font-display font-medium text-[#1d1d1f] mt-4 mb-2">
-                            Slow Check-in
+                          <div class="text-[10px] text-gray-400 mb-0.5">RevPAR</div>
+                          <div class="text-sm font-bold text-gray-900">$<span class="count-up" data-value="142.50" data-prefix="" data-suffix="">142.50</span></div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
+                          <div class="flex justify-between items-start mb-2">
+                            <div class="w-7 h-7 bg-green-50 rounded-lg flex items-center justify-center"><iconify-icon icon="solar:check-circle-linear" class="text-green-600 text-sm"></iconify-icon></div>
+                            <span class="text-[10px] text-green-500 font-semibold">↗ +5.2%</span>
                           </div>
-                          <div class="text-sm font-normal text-gray-600">
-                            Mentions spiked
-                            <span class="text-red-500">+45%</span>
-                            <br>
-                            <span class="text-xs text-gray-400">
-                              Between 3PM - 5PM
-                            </span>
+                          <div class="text-[10px] text-gray-400 mb-0.5">Direct Bookings</div>
+                          <div class="text-sm font-bold text-gray-900"><span class="count-up" data-value="48" data-prefix="" data-suffix="">48</span>%</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
+                          <div class="flex justify-between items-start mb-2">
+                            <div class="w-7 h-7 bg-green-50 rounded-lg flex items-center justify-center"><iconify-icon icon="solar:home-linear" class="text-green-600 text-sm"></iconify-icon></div>
+                            <span class="text-[10px] text-green-500 font-semibold">↗ +8.1%</span>
+                          </div>
+                          <div class="text-[10px] text-gray-400 mb-0.5">Occupancy</div>
+                          <div class="text-sm font-bold text-gray-900"><span class="count-up" data-value="82" data-prefix="" data-suffix="">82</span>%</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
+                          <div class="flex justify-between items-start mb-2">
+                            <div class="w-7 h-7 bg-green-50 rounded-lg flex items-center justify-center"><iconify-icon icon="solar:star-linear" class="text-green-600 text-sm"></iconify-icon></div>
+                            <span class="text-[10px] text-green-500 font-semibold">↗ +0.3</span>
+                          </div>
+                          <div class="text-[10px] text-gray-400 mb-0.5">Avg Rating</div>
+                          <div class="text-sm font-bold text-gray-900"><span class="count-up" data-value="4.8" data-prefix="" data-suffix="">4.8</span><span class="text-xs font-normal text-gray-400">/5</span></div>
+                        </div>
+                      </div>
+                      <!-- Charts row -->
+                      <div class="px-5 grid grid-cols-5 gap-2.5 flex-1 pb-3 min-h-0">
+                        <!-- Weekly Occupancy -->
+                        <div class="col-span-3 bg-white rounded-xl p-4 border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+                          <div class="mb-3">
+                            <h4 class="text-xs font-semibold text-gray-900">Weekly Occupancy</h4>
+                            <p class="text-[10px] text-gray-400">Last 7 days performance</p>
+                          </div>
+                          <div class="space-y-1.5 flex-1 flex flex-col justify-between">
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Mon</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:75%;animation-delay:0ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">75%</span></div>
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Tue</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:85%;animation-delay:50ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">85%</span></div>
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Wed</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:78%;animation-delay:100ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">78%</span></div>
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Thu</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:90%;animation-delay:150ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">90%</span></div>
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Fri</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:95%;animation-delay:200ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">95%</span></div>
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Sat</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:98%;animation-delay:250ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">98%</span></div>
+                            <div class="flex items-center gap-2"><span class="w-7 text-[10px] text-gray-400 shrink-0">Sun</span><div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:88%;animation-delay:300ms"></div></div><span class="w-7 text-[10px] text-right text-gray-500 shrink-0">88%</span></div>
                           </div>
                         </div>
-                        <div class="col-span-1 p-6 rounded-2xl border shadow-sm flex flex-col justify-between group transition-colors bg-white border-gray-100 hover:border-orange-200">
-                          <div class="text-xs uppercase tracking-widest font-semibold text-gray-400 text-orange-400">
-                            Medium Priority
+                        <!-- Guest Sentiment -->
+                        <div class="col-span-2 bg-white rounded-xl p-4 border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+                          <div class="flex items-start justify-between mb-3">
+                            <div>
+                              <h4 class="text-xs font-semibold text-gray-900">Guest Sentiment</h4>
+                              <p class="text-[10px] text-gray-400">Review analysis from last 30 days</p>
+                            </div>
+                            <iconify-icon icon="solar:emoji-funny-circle-linear" class="text-green-500 text-base"></iconify-icon>
                           </div>
-                          <div class="text-xl font-display font-medium text-[#1d1d1f] mt-4 mb-2">
-                            Pool Temperature
-                          </div>
-                          <div class="text-sm font-normal text-gray-600">
-                            Mentioned in
-                            <span class="font-medium text-black">8</span>
-                            reviews
-                            <br>
-                            <span class="text-xs text-gray-400">
-                              Last 48 hours
-                            </span>
-                          </div>
-                        </div>
-                        <div class="col-span-2 p-6 rounded-2xl border shadow-sm mt-auto group transition-colors bg-white border-gray-100 hover:border-gray-300">
-                          <div class="text-xs uppercase tracking-widest font-semibold mb-4 text-gray-400">
-                            Recommended Actions
-                          </div>
-                          <div class="flex gap-4">
-                            <button class="px-5 py-2.5 bg-[#1d1d1f] text-xs font-medium rounded-lg shadow-lg text-white shadow-gray-200">
-                              Alert Front Desk Manager
-                            </button>
-                            <button class="px-5 py-2.5 border text-[#1d1d1f] text-xs font-medium rounded-lg bg-white border-gray-200 hover:bg-gray-50">
-                              Create Maintenance Ticket
-                            </button>
+                          <div class="space-y-4 flex-1 flex flex-col justify-center">
+                            <div>
+                              <div class="flex items-center justify-between mb-1.5">
+                                <div class="flex items-center gap-1.5 text-[10px] text-gray-600"><span class="w-2 h-2 rounded-full bg-green-500 shrink-0"></span>Positive</div>
+                                <span class="text-xs font-bold text-gray-900"><span class="count-up" data-value="284">284</span></span>
+                              </div>
+                              <div class="bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-green-500 rounded-full bar-load" style="--bar-w:90%;animation-delay:0ms"></div></div>
+                            </div>
+                            <div>
+                              <div class="flex items-center justify-between mb-1.5">
+                                <div class="flex items-center gap-1.5 text-[10px] text-gray-600"><span class="w-2 h-2 rounded-full bg-yellow-400 shrink-0"></span>Neutral</div>
+                                <span class="text-xs font-bold text-gray-900"><span class="count-up" data-value="89">89</span></span>
+                              </div>
+                              <div class="bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full bar-load" style="--bar-w:28%;animation-delay:100ms"></div></div>
+                            </div>
+                            <div>
+                              <div class="flex items-center justify-between mb-1.5">
+                                <div class="flex items-center gap-1.5 text-[10px] text-gray-600"><span class="w-2 h-2 rounded-full bg-red-400 shrink-0"></span>Negative</div>
+                                <span class="text-xs font-bold text-gray-900"><span class="count-up" data-value="27">27</span></span>
+                              </div>
+                              <div class="bg-gray-100 rounded-full h-2 overflow-hidden"><div class="h-full bg-red-400 rounded-full bar-load" style="--bar-w:9%;animation-delay:200ms"></div></div>
+                            </div>
                           </div>
                         </div>
                       </div>
