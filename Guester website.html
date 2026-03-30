@@ -1,0 +1,1768 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guester | AI Hospitality Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+      body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      }
+      .font-display {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+      }
+      /* Custom Scrollbar Hide */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      /* --- Animation: Apple Ease --- */
+      @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .anim-hero {
+      animation: fadeUp 1.2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+      opacity: 0;
+      will-change: transform, opacity;
+      }
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      /* --- Animation: Zoom --- */
+      @keyframes zoomInSmooth {
+      from { opacity: 0; transform: scale(0.98); filter: blur(5px); }
+      to { opacity: 1; transform: scale(1); filter: blur(0); }
+      }
+      .anim-bento {
+      animation: zoomInSmooth 1.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+      opacity: 0;
+      animation-delay: 0.3s;
+      }
+      /* --- Animation: Marquee --- */
+      @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+      }
+      .animate-marquee {
+      animation: marquee 60s linear infinite;
+      }
+      .animate-marquee:hover {
+      animation-play-state: paused;
+      }
+      /* --- Animation: List Reveal --- */
+      @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+      }
+      .anim-list-item {
+      opacity: 0;
+      animation: slideInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+      animation-timeline: view();
+      animation-range: entry 10% cover 20%;
+      }
+      /* --- New Section Animations --- */
+      .group:hover .rotate-mockup { transform: rotate(0deg) translateY(-10px); }
+      .group:hover .lift-card { transform: translateY(-8px); }
+      @keyframes growBar { from { height: 0; } to { height: var(--h); } }
+      .anim-bar { animation: growBar 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; height: 0; }
+      /* --- Pricing Card --- */
+      .pricing-card {
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.6s ease;
+      }
+      .pricing-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 30px 60px -12px rgba(0,0,0,0.15);
+      }
+      iconify-icon {
+      display: inline-block;
+      vertical-align: middle;
+      }
+    </style>
+    <style>
+      /* Hero Title Text Effects */
+      @keyframes textShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+      }
+      @keyframes textGlitch {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      }
+      @keyframes textPulse {
+      0%, 100% { filter: brightness(1) contrast(1); }
+      50% { filter: brightness(1.2) contrast(1.1); }
+      }
+      .text-hero-animated {
+      background: linear-gradient(
+      90deg,
+      #0f0f10 0%,
+      #1d1d1f 20%,
+      #c1fe72 40%,
+      #1d1d1f 60%,
+      #0f0f10 80%,
+      #1d1d1f 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 3s linear infinite, textPulse 2s ease-in-out infinite;
+      text-shadow: 0 0 40px rgba(193, 254, 114, 0.3);
+      filter: drop-shadow(0 4px 12px rgba(193, 254, 114, 0.2));
+      }
+      .text-hero-animated-secondary {
+      background: linear-gradient(
+      90deg,
+      #86868b 0%,
+      #c1fe72 25%,
+      #dcfd9f 50%,
+      #c1fe72 75%,
+      #86868b 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 4s linear infinite reverse;
+      filter: drop-shadow(0 2px 8px rgba(193, 254, 114, 0.15));
+      }
+      .clip-text-child:hover {
+      animation: textShimmer 1s linear infinite, textGlitch 0.3s ease-in-out;
+      }
+    </style>
+    <style>
+      /* --- AE Style Animations --- */
+      .clip-text-parent { overflow: hidden; display: block; }
+      .clip-text-child { transform: translateY(110%) rotate(2deg); opacity: 0; animation: slideUpKey 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: left bottom; }
+      @keyframes slideUpKey { to { transform: translateY(0) rotate(0); opacity: 1; } }
+      .delay-1 { animation-delay: 0.1s; }
+      .delay-2 { animation-delay: 0.2s; }
+      @keyframes revealImage { from { clip-path: inset(0 100% 0 0); transform: scale(1.2); filter: grayscale(1); } to { clip-path: inset(0 0 0 0); transform: scale(1); filter: grayscale(0); } }
+      .anim-reveal-img { animation: revealImage 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      .hover-elastic { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .hover-elastic:hover { transform: scale(0.98); }
+      /* Smooth Section Transitions */
+      .glass-panel { background: rgba(255,255,255,0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.5); }
+    </style>
+    <style>
+      /* New Unique Animations */
+      @keyframes rotateUpDashboard {
+      0% { transform: perspective(2000px) rotateX(15deg) translateY(60px) scale(0.95); opacity: 0; }
+      100% { transform: perspective(2000px) rotateX(0) translateY(0) scale(1); opacity: 1; }
+      }
+      .anim-dashboard-entry { animation: rotateUpDashboard 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; will-change: transform, opacity; }
+      @keyframes blurIn {
+      from { opacity: 0; filter: blur(12px); transform: scale(0.98) translateY(20px); }
+      to { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
+      }
+      .anim-blur-in { animation: blurIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; animation-timeline: view(); animation-range: entry 15% cover 25%; }
+      @keyframes staggerSlide { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+      .anim-stagger-grid > * { opacity: 0; animation: staggerSlide 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-timeline: view(); animation-range: entry 5% cover 20%; }
+      .anim-stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+      .anim-stagger-grid > *:nth-child(2) { animation-delay: 100ms; }
+      .anim-stagger-grid > *:nth-child(3) { animation-delay: 200ms; }
+      .anim-stagger-grid > *:nth-child(4) { animation-delay: 300ms; }
+      @keyframes scaleReveal { from { opacity: 0; transform: scale(0.9); filter: grayscale(1); } to { opacity: 1; transform: scale(1); filter: grayscale(0); } }
+      .anim-scale-reveal { animation: scaleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+      @keyframes chartGrow { from { height: 0; } to { height: var(--h); } }
+      .anim-chart-bar-new { animation: chartGrow 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; height: 0; }
+    </style>
+    
+
+    
+  <style id="border-gradient-shared-style">
+      [style*="--border-gradient"]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: var(--border-radius-before, inherit);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        background: var(--border-gradient);
+        pointer-events: none;
+      }
+    </style></head>
+  <body class="antialiased selection:bg-[#c1fe72] selection:text-[#1d1d1f] flex flex-col md:flex-row min-h-screen font-normal">
+    <!-- Background (component) added by Aura -->
+    <div class="aura-background-component top-0 w-full h-screen -z-10 absolute" data-alpha-mask="80" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+      <!-- Lime Green Colorizing Overlay -->
+      <div class="absolute inset-0 bg-[#c1fe72] mix-blend-color z-20 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-60 mix-blend-overlay z-20 pointer-events-none"></div>
+      
+      <div class="aura-background-component top-0 w-full -z-10 absolute h-full filter saturate-150">
+        <div data-us-project="ty3N7ZPaIU7KlWixQFIc" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+        <script type="text/javascript">
+          !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+        </script>
+      </div>
+    </div>
+
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center w-full h-full select-none">
+      <div class="w-full max-w-7xl h-full mx-auto px-6 md:px-8">
+        <div class="w-full h-full border-x grid grid-cols-4 border-gray-200/50">
+          <div class="border-r h-full border-gray-200/50"></div>
+          <div class="border-r h-full border-gray-200/50"></div>
+          <div class="border-r h-full border-gray-200/50"></div>
+          <div class="h-full"></div>
+        </div>
+      </div>
+    </div>
+    <div id="wrapper">
+      <div class="gradient-blur">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <style>
+        .gradient-blur {
+          position: fixed;
+          z-index: 5;
+          inset: auto 0 0 0;
+          height: 42%;
+          pointer-events: none;
+        }
+
+        .gradient-blur>div,
+        .gradient-blur::before,
+        .gradient-blur::after {
+          position: absolute;
+          inset: 0;
+        }
+
+        .gradient-blur::before {
+          content: "";
+          z-index: 1;
+          backdrop-filter: blur(0.25px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 37.5%);
+        }
+
+        .gradient-blur>div:nth-of-type(1) {
+          z-index: 2;
+          backdrop-filter: blur(0.5px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 0) 50%);
+        }
+
+        .gradient-blur>div:nth-of-type(2) {
+          z-index: 3;
+          backdrop-filter: blur(1px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 62.5%);
+        }
+
+        .gradient-blur>div:nth-of-type(3) {
+          z-index: 4;
+          backdrop-filter: blur(2px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 0) 75%);
+        }
+
+        .gradient-blur>div:nth-of-type(4) {
+          z-index: 5;
+          backdrop-filter: blur(4px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 87.5%);
+        }
+
+        .gradient-blur>div:nth-of-type(5) {
+          z-index: 6;
+          backdrop-filter: blur(8px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .gradient-blur>div:nth-of-type(6) {
+          z-index: 7;
+          backdrop-filter: blur(12px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%);
+        }
+
+        .gradient-blur::after {
+          content: "";
+          z-index: 8;
+          backdrop-filter: blur(18px);
+          mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%);
+        }
+      </style>
+    </div>
+
+    <!-- Left Sidebar Navigation (Desktop) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#161617CC] backdrop-blur-md border-b border-[#ffffff1a] h-12 transition-all duration-300">
+      <div class="max-w-5xl mx-auto px-6 h-full flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 hover:opacity-80 transition-opacity text-[#f5f5f7]">
+          <span class="font-display font-medium text-lg tracking-tight">
+            guester
+          </span>
+        </a>
+        <div class="hidden md:flex gap-8 text-xs font-normal tracking-wide">
+          <a href="#" class="text-[#E8E8ED] transition-colors hover:text-white">
+            Platform
+          </a>
+          <a href="#" class="text-[#E8E8ED] transition-colors hover:text-white">
+            Solutions
+          </a>
+          <a href="#" class="text-[#E8E8ED] transition-colors hover:text-white">
+            Customers
+          </a>
+          <a href="#" class="text-[#E8E8ED] transition-colors hover:text-white">
+            Pricing
+          </a>
+        </div>
+        <a href="#" class="px-4 py-1 rounded-full text-xs font-medium transition-colors bg-white text-black hover:bg-gray-100">
+          Book Demo
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 w-full pt-[80px]">
+      <div class="md:px-8 md:py-20 max-w-7xl mr-auto ml-auto pt-12 pr-6 pb-12 pl-6">
+        <!-- Hero Section -->
+        <div id="hero-scroll-track" class="relative z-10 w-full" style="height: 250vh; margin-bottom: 8rem;">
+          <div class="sticky flex flex-col overflow-visible w-full h-screen top-0 items-center justify-center">
+            <!-- Background Ambient -->
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-[#f5f5f7]/80"></div>
+
+            <!-- Title Group -->
+            <div class="flex flex-col z-20 transition-all duration-300 origin-center text-center mb-8 relative items-center" style=" filter: blur(0px);" id="hero-title-group">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(193,254,114,0.1)] border border-[rgba(193,254,114,0.2)] text-[#6a9e14] text-xs font-medium mb-8 anim-hero backdrop-blur-sm shadow-sm">
+                <span class="flex h-2 w-2 relative">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c1fe72] opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-[#c1fe72]"></span>
+                </span>
+                <span class="">New: Competitor Intelligence module</span>
+              </div>
+              <h1 class="md:text-7xl lg:text-8xl leading-[1] overflow-visible text-5xl font-medium text-[#1d1d1f] tracking-tight font-display mb-6">
+                <span class="clip-text-parent block py-8 overflow-visible leading-[1.2]">
+                  <span class="clip-text-child block text-hero-animated overflow-visible tracking-tight">
+                    Turn guest feedback into
+                  </span>
+                </span>
+                <span class="clip-text-parent">
+                  <span class="clip-text-child block delay-1 text-hero-animated-secondary tracking-tight">
+                    operational clarity.
+                  </span>
+                </span>
+              </h1>
+              <p class="text-xl text-[#86868b] max-w-2xl leading-relaxed anim-hero delay-200 font-normal">
+                Guester is the AI intelligence layer for hotels. We unify
+                reviews, surveys, and operational signals so your team can act
+                faster and elevate the guest experience.
+              </p>
+            </div>
+
+            <!-- 3D Dashboard Container -->
+            <div class="w-full max-w-5xl mx-auto relative z-30 px-4" style="perspective: 2500px;">
+              <div id="dashboard-flipper" class="relative w-full" style="transform-style: preserve-3d; will-change: transform;">
+                <!-- Content Wrapper -->
+                <div id="dashboard-content" class="relative rounded-2xl border backdrop-blur-xl shadow-2xl overflow-hidden ring-1 transition-all duration-300 border-gray-200/60 bg-white/40 ring-black/5" style="filter: brightness(1) blur(0px);">
+                  <div class="h-11 border-b flex items-center px-4 gap-4 bg-gradient-to-r border-gray-100/60 from-gray-50/80 to-white/80">
+                    <div class="flex gap-2">
+                      <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F57] border border-[#E0443E]/30"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E] border border-[#D89E24]/30"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-[#28C840] border border-[#1AAB29]/30"></div>
+                    </div>
+                    <div class="flex-1 flex justify-center">
+                      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-medium shadow-sm bg-white/60 border-gray-200/50 text-gray-400">
+                        <iconify-icon icon="solar:lock-password-linear"></iconify-icon>
+                        issues.guester.io
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex h-[400px] md:h-[520px]">
+                    <div class="w-16 md:w-60 border-r p-4 flex flex-col gap-1 hidden md:flex border-gray-100/60 bg-gray-50/40">
+                      <div class="flex items-center gap-3 px-2 py-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-[#1d1d1f] flex items-center justify-center shadow-lg text-white shadow-black/20">
+                          <iconify-icon icon="solar:siren-linear"></iconify-icon>
+                        </div>
+                        <span class="font-medium text-sm tracking-tight text-gray-800">
+                          Active Issues
+                        </span>
+                      </div>
+                      <div class="space-y-1">
+                        <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-normal text-gray-500 transition-colors cursor-pointer hover:bg-gray-100/50">
+                          <iconify-icon icon="solar:widget-linear"></iconify-icon>
+                          Dashboard
+                        </div>
+                        <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg shadow-sm border text-xs font-medium bg-white border-gray-200/50 text-gray-800">
+                          <iconify-icon icon="solar:danger-triangle-linear" class="text-red-500"></iconify-icon>
+                          Recurring Complaints
+                        </div>
+                        <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-normal text-gray-500 transition-colors cursor-pointer hover:bg-gray-100/50">
+                          <iconify-icon icon="solar:checklist-linear"></iconify-icon>
+                          Resolved
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex-1 p-6 md:p-10 overflow-hidden relative flex flex-col bg-white/70">
+                      <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
+                      <div class="relative z-10 mb-8">
+                        <h3 class="text-2xl font-display font-medium text-[#1d1d1f] tracking-tight">
+                          Complaint Radar
+                        </h3>
+                        <p class="text-xs text-gray-500 mt-1 font-normal">
+                          AI identified trends needing attention.
+                        </p>
+                      </div>
+                      <div class="grid grid-cols-2 gap-6 relative z-10 h-full">
+                        <div class="col-span-1 p-6 rounded-2xl border shadow-sm flex flex-col justify-between group transition-colors bg-white border-gray-100 hover:border-red-200">
+                          <div class="text-xs uppercase tracking-widest font-semibold text-gray-400 text-red-400">
+                            High Priority
+                          </div>
+                          <div class="text-xl font-display font-medium text-[#1d1d1f] mt-4 mb-2">
+                            Slow Check-in
+                          </div>
+                          <div class="text-sm font-normal text-gray-600">
+                            Mentions spiked
+                            <span class="text-red-500">+45%</span>
+                            <br>
+                            <span class="text-xs text-gray-400">
+                              Between 3PM - 5PM
+                            </span>
+                          </div>
+                        </div>
+                        <div class="col-span-1 p-6 rounded-2xl border shadow-sm flex flex-col justify-between group transition-colors bg-white border-gray-100 hover:border-orange-200">
+                          <div class="text-xs uppercase tracking-widest font-semibold text-gray-400 text-orange-400">
+                            Medium Priority
+                          </div>
+                          <div class="text-xl font-display font-medium text-[#1d1d1f] mt-4 mb-2">
+                            Pool Temperature
+                          </div>
+                          <div class="text-sm font-normal text-gray-600">
+                            Mentioned in
+                            <span class="font-medium text-black">8</span>
+                            reviews
+                            <br>
+                            <span class="text-xs text-gray-400">
+                              Last 48 hours
+                            </span>
+                          </div>
+                        </div>
+                        <div class="col-span-2 p-6 rounded-2xl border shadow-sm mt-auto group transition-colors bg-white border-gray-100 hover:border-gray-300">
+                          <div class="text-xs uppercase tracking-widest font-semibold mb-4 text-gray-400">
+                            Recommended Actions
+                          </div>
+                          <div class="flex gap-4">
+                            <button class="px-5 py-2.5 bg-[#1d1d1f] text-xs font-medium rounded-lg shadow-lg text-white shadow-gray-200">
+                              Alert Front Desk Manager
+                            </button>
+                            <button class="px-5 py-2.5 border text-[#1d1d1f] text-xs font-medium rounded-lg bg-white border-gray-200 hover:bg-gray-50">
+                              Create Maintenance Ticket
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem/Solution: Platform Capabilities -->
+        <div class="anim-blur-in mb-32">
+          <div class="mb-16">
+            <h2 class="leading-[1.1] md:text-5xl text-3xl font-medium text-[#1d1d1f] tracking-tight font-display mt-44 mb-6">
+              Unified operations for
+              <span class="text-gray-400">every department.</span>
+            </h2>
+            <p class="leading-relaxed text-xl font-normal text-[#86868b] max-w-3xl">
+              Stop logging into five different systems. Guester brings reviews,
+              surveys, and operational tasks into one intelligent dashboard that
+              guides your team's daily actions.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 min-h-[560px]">
+            <!-- Left Card (2/3) -->
+            <div class="md:col-span-2 rounded-[32px] border p-8 md:p-10 relative overflow-hidden group shadow-sm hover:shadow-2xl hover:shadow-[#c1fe72]/10 transition-all duration-700 bg-white border-gray-100/80">
+              <!-- Gradient Mesh Background -->
+              <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent pointer-events-none to-lime-50/50"></div>
+              <div class="absolute bottom-[-30%] left-[-10%] w-[120%] h-[70%] bg-gradient-to-r blur-[80px] opacity-60 group-hover:opacity-100 transition-opacity duration-1000 via-purple-200/30 to-blue-200/40 from-lime-200/40"></div>
+
+              <!-- Header -->
+              <div class="relative z-10 flex justify-between items-start mb-12">
+                <h3 class="font-display text-2xl md:text-3xl font-medium tracking-tight max-w-sm text-[#1d1d1f]">
+                  Detect and route issues in real-time.
+                </h3>
+                <button class="w-10 h-10 rounded-full bg-[#F5F5F7] flex items-center justify-center text-[#1d1d1f] transition-transform duration-300 group-hover:scale-110">
+                  <iconify-icon icon="solar:maximize-linear" stroke-width="2"></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Mockups Container -->
+              <div class="relative z-10 w-full h-full flex items-end justify-center md:justify-start gap-8 translate-y-8 md:translate-y-4 transition-transform duration-700 ease-out">
+                <!-- Phone Mockup -->
+                <div class="rotate-mockup w-[240px] rounded-[40px] border-[6px] border-[#1d1d1f] shadow-2xl overflow-hidden relative z-20 shrink-0 transform -rotate-3 transition-all duration-700 cubic-bezier(0.165, 0.84, 0.44, 1) bg-white">
+                  <div class="absolute top-0 w-full h-6 flex justify-center items-center z-20 pointer-events-none">
+                    <div class="w-20 h-5 rounded-b-xl bg-black"></div>
+                  </div>
+
+                  <!-- Screen Content -->
+                  <div class="p-6 flex flex-col h-[480px] relative bg-white">
+                    <div class="absolute inset-0 bg-gradient-to-b pointer-events-none from-gray-50/50 to-white"></div>
+                    <div class="relative z-10 mt-6">
+                      <div class="w-10 h-10 rounded-full mb-6 flex items-center justify-center mx-auto border bg-red-100 border-red-200">
+                        <iconify-icon icon="solar:bell-bing-linear" class="text-red-500 text-lg"></iconify-icon>
+                      </div>
+                      <div class="text-center mb-8">
+                        <div class="text-xs uppercase tracking-widest font-semibold mb-2 text-gray-400">
+                          Live Alert
+                        </div>
+                        <div class="text-xl font-display font-medium tracking-tight text-[#1d1d1f]">
+                          Low score detected: Cleanliness
+                        </div>
+                      </div>
+
+                      <div class="space-y-4 mt-auto mb-8 p-4 rounded-2xl border bg-gray-50 border-gray-100">
+                        <div class="flex justify-between text-xs text-gray-500 pb-2 border-b border-gray-200/50">
+                          <span>Room</span>
+                          <span class="font-semibold text-black">302</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 pb-2 border-b border-gray-200/50">
+                          <span>Source</span>
+                          <span class="font-semibold text-black">
+                            In-stay SMS
+                          </span>
+                        </div>
+                        <div class="text-xs italic text-gray-600">
+                          "AC is making noise and bathroom wasn't restocked."
+                        </div>
+                      </div>
+
+                      <button class="w-full h-12 bg-[#1d1d1f] rounded-xl flex items-center justify-center text-xs font-medium mt-auto transition-colors shadow-lg gap-2 text-white hover:bg-black shadow-gray-200">
+                        <iconify-icon icon="solar:user-hand-up-linear"></iconify-icon>
+                        Assign to Housekeeping
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Web Interface Mockup -->
+                <div class="hidden md:block flex-1 rounded-tl-[24px] shadow-[0_0_50px_-12px_rgba(0,0,0,0.12)] border-l border-t h-[420px] overflow-hidden relative -mb-16 transform transition-transform duration-700 translate-y-4 group-hover:translate-y-0 bg-white border-gray-100">
+                  <div class="h-11 border-b flex items-center px-4 gap-3 border-gray-100 bg-white">
+                    <div class="flex gap-1.5">
+                      <div class="w-2.5 h-2.5 rounded-full bg-gray-200"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-gray-200"></div>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-md text-xs flex items-center gap-1.5 shadow-sm border w-48 bg-gray-50 text-gray-400 border-gray-100">
+                      <iconify-icon icon="solar:lock-password-linear"></iconify-icon>
+                      <span class="opacity-70">inbox.guester.io</span>
+                    </div>
+                  </div>
+                  <div class="p-8 bg-[#fafafa] h-full">
+                    <div class="text-xs font-semibold text-blue-500 tracking-widest uppercase mb-6 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                      Unified Inbox
+                    </div>
+                    <div class="space-y-3 max-w-sm">
+                      <div class="p-4 rounded-xl border shadow-sm bg-white border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                          <span class="text-xs font-semibold text-gray-900">
+                            Booking.com
+                          </span>
+                          <span class="text-xs px-2 py-0.5 rounded text-green-600 bg-green-50">
+                            9.0
+                          </span>
+                        </div>
+                        <p class="text-xs text-gray-500">
+                          "Great location, but breakfast was a bit crowded."
+                        </p>
+                      </div>
+                      <div class="p-4 rounded-xl border shadow-sm border-l-2 bg-white border-gray-200 border-l-red-400">
+                        <div class="flex justify-between items-center mb-2">
+                          <span class="text-xs font-semibold text-gray-900">
+                            TripAdvisor
+                          </span>
+                          <span class="text-xs px-2 py-0.5 rounded text-red-600 bg-red-50">
+                            2/5
+                          </span>
+                        </div>
+                        <p class="text-xs text-gray-500">
+                          "Check-in took 30 minutes. Staff seemed overwhelmed."
+                        </p>
+                      </div>
+                      <div class="p-4 rounded-xl border shadow-sm bg-white border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                          <span class="text-xs font-semibold text-gray-900">
+                            Internal Survey
+                          </span>
+                          <span class="text-xs px-2 py-0.5 rounded text-blue-600 bg-blue-50">
+                            NPS: 8
+                          </span>
+                        </div>
+                        <p class="text-xs text-gray-500">
+                          "Loved the spa facilities!"
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Card (1/3) -->
+            <div class="md:col-span-1 bg-[#fbfbfd] rounded-[32px] border p-8 md:p-10 relative overflow-hidden group min-h-[500px] md:h-auto hover:shadow-2xl transition-all duration-700 hover:shadow-[#c1fe72]/20 border-gray-100">
+              <!-- Gradient Background -->
+              <div class="absolute inset-0 bg-gradient-to-b from-[#fbfbfd] via-[#c1fe72]/5 to-[#c1fe72]/15"></div>
+              <div class="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-[#c1fe72]/10 to-transparent opacity-50 blur-2xl"></div>
+
+              <!-- Header -->
+              <div class="relative z-10 flex justify-between items-start mb-12">
+                <h3 class="font-display text-2xl md:text-3xl font-medium tracking-tight text-[#1d1d1f]">
+                  Spot trends before
+                  <br>
+                  they hurt RevPAR.
+                </h3>
+                <button class="w-10 h-10 rounded-full flex items-center justify-center text-[#1d1d1f] backdrop-blur-md transition-transform duration-300 group-hover:scale-110 shadow-sm border bg-white/60 border-white/50">
+                  <iconify-icon icon="solar:maximize-linear" stroke-width="2"></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Content -->
+              <div class="relative z-10 flex flex-col gap-5 h-full pb-10">
+                <!-- Floating Card -->
+                <div class="lift-card p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border mb-2 transition-transform duration-500 ease-out bg-white border-gray-100/50">
+                  <div class="flex items-start gap-4 mb-5">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-red-500 border bg-red-50 border-red-100">
+                      <iconify-icon icon="solar:danger-triangle-linear" class="text-xl"></iconify-icon>
+                    </div>
+                    <div>
+                      <div class="text-sm font-medium text-[#1d1d1f]">
+                        Recurring Issue
+                      </div>
+                      <div class="text-xs font-normal text-gray-400">
+                        Check-in delays
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-2">
+                      <span class="text-gray-500 font-medium">
+                        Mention Frequency
+                      </span>
+                      <span class="font-mono text-red-400">+24%</span>
+                    </div>
+                    <div class="text-xs mb-3 font-normal opacity-60 text-gray-400">
+                      Impacts 15 reviews this week
+                    </div>
+                    <div class="h-1.5 w-full rounded-full overflow-hidden bg-gray-100">
+                      <div class="h-full w-[65%] bg-gradient-to-r to-red-500 rounded-full from-red-400"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Chart Area -->
+                <div class="backdrop-blur-sm rounded-2xl p-6 shadow-sm border flex-1 relative overflow-hidden flex flex-col transition-colors duration-500 bg-white/80 border-white/50 hover:bg-white">
+                  <div class="mb-6">
+                    <div class="text-xs uppercase tracking-widest font-semibold mb-1 text-gray-400">
+                      Issue Frequency
+                    </div>
+                    <div class="text-2xl font-display font-medium text-[#1d1d1f] tracking-tight">
+                      Wait Times
+                    </div>
+                  </div>
+                  <div class="flex items-end justify-between gap-1 h-32 w-full mt-auto">
+                    <div class="w-1.5 bg-[#c1fe72]/30 rounded-t-sm anim-bar" style="--h: 20%; animation-delay: 0.1s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/40 rounded-t-sm anim-bar" style="--h: 35%; animation-delay: 0.15s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/50 rounded-t-sm anim-bar" style="--h: 50%; animation-delay: 0.2s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/40 rounded-t-sm anim-bar" style="--h: 30%; animation-delay: 0.25s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/30 rounded-t-sm anim-bar" style="--h: 25%; animation-delay: 0.3s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/60 rounded-t-sm anim-bar" style="--h: 60%; animation-delay: 0.35s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/80 rounded-t-sm anim-bar" style="--h: 80%; animation-delay: 0.4s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/60 rounded-t-sm anim-bar" style="--h: 45%; animation-delay: 0.45s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/40 rounded-t-sm anim-bar" style="--h: 40%; animation-delay: 0.5s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/30 rounded-t-sm anim-bar" style="--h: 30%; animation-delay: 0.55s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/60 rounded-t-sm anim-bar" style="--h: 55%; animation-delay: 0.6s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/80 rounded-t-sm anim-bar" style="--h: 75%; animation-delay: 0.65s"></div>
+                    <div class="w-1.5 bg-[#c1fe72] rounded-t-sm anim-bar" style="--h: 90%; animation-delay: 0.7s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/80 rounded-t-sm anim-bar" style="--h: 65%; animation-delay: 0.75s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/60 rounded-t-sm anim-bar" style="--h: 50%; animation-delay: 0.8s"></div>
+                    <div class="w-1.5 bg-[#c1fe72]/40 rounded-t-sm anim-bar" style="--h: 35%; animation-delay: 0.85s"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Work Bento Grid (Feature Detail) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-24 md:p-12 lg:p-20 overflow-hidden w-full border rounded-[48px] pt-8 pr-8 pb-8 pl-8 relative shadow-[0_2px_40px_rgba(0,0,0,0.04)] gap-x-12 gap-y-12 items-center bg-white border-gray-100">
+          <!-- Left Column: Visual Stack (Browser Mockups) -->
+          <div class="md:h-[540px] overflow-hidden flex flex-col group isolate bg-[#F9FAFB] w-full h-[460px] border rounded-[32px] relative items-center justify-end border-gray-100" style="mask-image: linear-gradient(180deg, transparent, black 0%, black 75%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 75%, transparent);">
+            <!-- Background Grid Pattern -->
+            <div class="[background-size:24px_24px] opacity-60 absolute top-0 right-0 bottom-0 left-0"></div>
+
+            <!-- Background Faded Window Layer -->
+            <div class="absolute top-12 left-[10%] right-[-10%] bottom-0 rounded-tl-2xl border shadow-xl opacity-50 scale-95 origin-bottom-left z-0 bg-white border-gray-200">
+              <div class="h-10 border-b flex items-center px-4 space-x-2 border-gray-100">
+                <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+                <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+              </div>
+            </div>
+
+            <!-- Main Foreground Window -->
+            <div class="z-10 overflow-hidden transition-transform duration-700 ease-out group-hover:-translate-y-2 w-full border rounded-t-2xl mb-0 relative left-28 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] bg-white border-gray-200">
+              <!-- Browser Chrome -->
+              <div class="flex h-11 border-b px-4 items-center justify-between bg-white border-gray-100">
+                <div class="flex gap-1.5">
+                  <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
+                </div>
+
+                <div class="border px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 w-32 justify-center bg-gray-50 border-gray-100 text-gray-400">
+                  <iconify-icon icon="solar:lock-password-linear"></iconify-icon>
+                  insights.guester.io
+                </div>
+
+                <div class="w-10"></div>
+              </div>
+
+              <!-- Dashboard Content -->
+              <div class="aspect-[4/3] flex pt-6 pr-6 pb-6 pl-6 relative items-center justify-center bg-white">
+                <!-- Diagram Container (shifted right) -->
+                <div class="relative w-full max-w-[260px] h-[220px] translate-x-4 md:translate-x-6 scale-[1.02]">
+                  <!-- Connecting Lines -->
+                  <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 260 220">
+                    <path d="M130 110 L130 50" stroke="#E5E7EB" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                    <path d="M130 110 L130 170" stroke="#E5E7EB" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                    <path d="M70 110 L190 110" stroke="#E5E7EB" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                  </svg>
+
+                  <!-- Center Pill -->
+                  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                    <div class="px-4 py-2 rounded-lg shadow-lg shadow-[#c1fe72]/20 border border-[#c1fe72]/40 flex items-center gap-2 ring-1 transition-transform duration-300 hover:scale-105 bg-white ring-lime-50">
+                      <div class="w-1.5 h-1.5 rounded-full bg-[#c1fe72]"></div>
+                      <span class="text-xs font-medium text-gray-900">
+                        Actionable Insight
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Top Item -->
+                  <div class="absolute top-8 left-1/2 -translate-x-1/2 z-10">
+                    <div class="px-3 py-1.5 rounded-md shadow-sm border flex flex-col items-center bg-white border-gray-100">
+                      <span class="text-[9px] uppercase tracking-wider font-semibold text-gray-400">
+                        Data Sources
+                      </span>
+                      <span class="text-xs font-semibold text-gray-900">
+                        5+ Channels
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Item -->
+                  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+                    <div class="px-3 py-1.5 rounded-md shadow-sm border flex flex-col items-center bg-white border-gray-100">
+                      <span class="text-[9px] uppercase tracking-wider font-semibold text-gray-400">
+                        Resolution
+                      </span>
+                      <span class="text-xs font-semibold text-green-600">
+                        Under 5 mins
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Left Control -->
+                  <div class="absolute top-1/2 left-0 -translate-y-1/2 z-10">
+                    <div class="w-8 h-8 rounded-lg border flex items-center justify-center bg-gray-50 border-gray-100">
+                      <iconify-icon icon="solar:chat-round-line-linear" class="text-gray-400"></iconify-icon>
+                    </div>
+                  </div>
+
+                  <!-- Right Control -->
+                  <div class="absolute top-1/2 right-0 -translate-y-1/2 z-10">
+                    <div class="w-8 h-8 rounded-lg border flex items-center justify-center bg-gray-50 border-gray-100">
+                      <iconify-icon icon="solar:check-circle-linear" class="text-gray-400"></iconify-icon>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Text Content -->
+          <div class="flex flex-col justify-center">
+            <div class="mb-8">
+              <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium tracking-tight bg-gray-100 text-gray-900">
+                AI Engine
+              </span>
+            </div>
+
+            <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[#1d1d1f] mb-6 leading-[1.05]">
+              AI that understands hospitality.
+            </h2>
+
+            <p class="text-lg md:text-xl text-gray-500 font-normal leading-relaxed mb-12 max-w-lg">
+              We process unstructured review data, internal surveys, and market
+              signals to extract the exact actions your operational teams need
+              to take.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
+              <!-- Feature 1 -->
+              <div class="flex items-start gap-4">
+                <div class="mt-1 text-[#c1fe72] shrink-0">
+                  <iconify-icon icon="solar:check-circle-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <div class="">
+                  <h4 class="text-base font-medium mb-1 text-gray-900">
+                    Centralized Feedback
+                  </h4>
+                  <p class="text-sm text-gray-500 font-normal">
+                    All channels in one place
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 2 -->
+              <div class="flex items-start gap-4">
+                <div class="mt-1 text-[#c1fe72] shrink-0">
+                  <iconify-icon icon="solar:check-circle-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <div>
+                  <h4 class="text-base font-medium mb-1 text-gray-900">
+                    Sentiment Scoring
+                  </h4>
+                  <p class="text-sm text-gray-500 font-normal">
+                    Know what guests feel
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 3 -->
+              <div class="flex items-start gap-4">
+                <div class="mt-1 text-[#c1fe72] shrink-0">
+                  <iconify-icon icon="solar:check-circle-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <div class="">
+                  <h4 class="text-base font-medium mb-1 text-gray-900">
+                    Automated Routing
+                  </h4>
+                  <p class="text-sm text-gray-500 font-normal">
+                    Send issues to the right dept.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 4 -->
+              <div class="flex items-start gap-4">
+                <div class="mt-1 text-[#c1fe72] shrink-0">
+                  <iconify-icon icon="solar:check-circle-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <div>
+                  <h4 class="text-base font-medium mb-1 text-gray-900">
+                    Impact Reporting
+                  </h4>
+                  <p class="text-sm text-gray-500 font-normal">
+                    Measure improvement
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Use Cases -->
+        <div class="mt-32 mb-44">
+          <div class="flex justify-between items-end mb-12">
+            <h2 class="font-display text-4xl font-medium tracking-tight">
+              Built for operators.
+            </h2>
+            <a href="#" class="hidden md:flex items-center gap-2 text-sm font-medium hover:gap-4 transition-all duration-300">
+              View all solutions
+              <iconify-icon icon="solar:arrow-right-linear" class=""></iconify-icon>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 gap-x-8 gap-y-8">
+            <!-- Project 1 -->
+            <div class="group relative aspect-[4/3] bg-[#0d0d0d] rounded-[30px] overflow-hidden cursor-pointer hover-elastic">
+              <div class="absolute inset-0 bg-gradient-to-br from-[#c1fe72]/20 to-[#dcfd9f]/20 opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+              <div class="absolute inset-0 p-10 flex flex-col justify-between z-20">
+                <div class="flex justify-between text-xs uppercase tracking-widest font-medium text-white/60">
+                  <span>General Managers</span>
+                  <span>Oversight</span>
+                </div>
+                <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                  <h3 class="text-3xl font-display font-medium mb-2 tracking-tight text-white">
+                    Full Property Command
+                  </h3>
+                  <p class="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 text-white/60">
+                    See the pulse of your hotel in one screen.
+                  </p>
+                </div>
+              </div>
+              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover anim-reveal-img" alt="Hotel Interior">
+            </div>
+            <!-- Project 2 -->
+            <div class="group relative aspect-[4/3] bg-[#f0f0f0] rounded-[30px] overflow-hidden cursor-pointer mt-0 md:mt-16 hover-elastic">
+              <div class="absolute inset-0 bg-gradient-to-bl from-[#c1fe72]/20 to-[#dcfd9f]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+              <div class="flex flex-col z-20 pt-10 pr-10 pb-10 pl-10 absolute top-0 right-0 bottom-0 left-0 justify-between">
+                <div class="flex justify-between text-xs uppercase tracking-widest font-medium text-black/60">
+                  <span class="">Guest Relations</span>
+                  <span>Resolution</span>
+                </div>
+                <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                  <h3 class="text-3xl font-display font-medium mb-2 tracking-tight text-black">
+                    Intercept Issues Live
+                  </h3>
+                  <p class="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 text-black/60">
+                    Catch complaints before they reach public forums.
+                  </p>
+                </div>
+              </div>
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" class="absolute inset-0 w-full h-full object-cover anim-reveal-img" alt="Guest Relations">
+            </div>
+          </div>
+        </div>
+
+        <!-- Marquee Section -->
+        <div class="w-full mb-32 max-w-5xl mx-auto">
+          <div class="bg-[#161617] rounded-[40px] p-10 md:p-20 relative overflow-hidden anim-scale-reveal shadow-2xl border border-white/5">
+            <div class="text-center mb-16">
+              <span class="inline-flex items-center gap-1 rounded-full bg-[#c1fe72]/10 px-3 py-1 text-[10px] text-[#c1fe72] ring-1 ring-[#c1fe72]/20 uppercase tracking-tight mb-6 font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                  <path d="M12 22v-5"></path>
+                  <path d="M9 8V2"></path>
+                  <path d="M15 8V2"></path>
+                  <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+                </svg>
+                Integrations
+              </span>
+              <h2 class="font-display md:text-5xl text-4xl font-medium tracking-tight mb-4 text-white">
+                Connect your entire tech stack
+              </h2>
+              <p class="text-lg max-w-2xl mx-auto font-normal text-white/60">
+                One platform, infinite possibilities. Sync with all your
+                favorite tools in seconds.
+              </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative">
+              <!-- Icons Row -->
+              <div class="flex items-center justify-center gap-6 sm:gap-10 relative z-10">
+                <div class="group relative">
+                  <span class="flex h-14 items-center rounded-2xl bg-[#0F1216] border shadow-lg group-hover:scale-110 group-hover:border-[#c1fe72]/50 group-hover:shadow-[0_0_20px_rgba(193,254,114,0.1)] transition-all duration-500 max-w-[56px] group-hover:max-w-[200px] overflow-hidden cursor-pointer border-white/10">
+                    <div class="w-14 h-14 shrink-0 flex items-center justify-center">
+                      <iconify-icon icon="simple-icons:bookingdotcom" class="text-2xl group-hover:text-[#c1fe72] transition-colors text-white"></iconify-icon>
+                    </div>
+                    <span class="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 whitespace-nowrap text-sm font-medium pr-5 text-white">
+                      Booking.com
+                    </span>
+                  </span>
+                </div>
+                <div class="group relative">
+                  <span class="flex h-14 items-center rounded-2xl bg-[#0F1216] border shadow-lg group-hover:scale-110 group-hover:border-[#c1fe72]/50 group-hover:shadow-[0_0_20px_rgba(193,254,114,0.1)] transition-all duration-500 max-w-[56px] group-hover:max-w-[200px] overflow-hidden cursor-pointer border-white/10">
+                    <div class="w-14 h-14 shrink-0 flex items-center justify-center">
+                      <iconify-icon icon="simple-icons:expedia" class="text-2xl group-hover:text-[#c1fe72] transition-colors text-white"></iconify-icon>
+                    </div>
+                    <span class="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 whitespace-nowrap text-sm font-medium pr-5 text-white">
+                      Expedia
+                    </span>
+                  </span>
+                </div>
+                <div class="group relative">
+                  <span class="flex h-14 items-center rounded-2xl bg-[#0F1216] border shadow-lg group-hover:scale-110 group-hover:border-[#c1fe72]/50 group-hover:shadow-[0_0_20px_rgba(193,254,114,0.1)] transition-all duration-500 max-w-[56px] group-hover:max-w-[200px] overflow-hidden cursor-pointer border-white/10">
+                    <div class="w-14 h-14 shrink-0 flex items-center justify-center">
+                      <iconify-icon icon="simple-icons:google" class="text-2xl group-hover:text-[#c1fe72] transition-colors text-white"></iconify-icon>
+                    </div>
+                    <span class="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 whitespace-nowrap text-sm font-medium pr-5 text-white">
+                      Google
+                    </span>
+                  </span>
+                </div>
+                <div class="group relative">
+                  <span class="flex h-14 items-center rounded-2xl bg-[#0F1216] border shadow-lg group-hover:scale-110 group-hover:border-[#c1fe72]/50 group-hover:shadow-[0_0_20px_rgba(193,254,114,0.1)] transition-all duration-500 max-w-[56px] group-hover:max-w-[200px] overflow-hidden cursor-pointer border-white/10">
+                    <div class="w-14 h-14 shrink-0 flex items-center justify-center">
+                      <iconify-icon icon="simple-icons:oracle" class="text-2xl group-hover:text-[#c1fe72] transition-colors text-white"></iconify-icon>
+                    </div>
+                    <span class="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 whitespace-nowrap text-sm font-medium pr-5 text-white">
+                      Oracle
+                    </span>
+                  </span>
+                </div>
+                <div class="group relative">
+                  <span class="flex h-14 items-center rounded-2xl bg-[#0F1216] border shadow-lg group-hover:scale-110 group-hover:border-[#c1fe72]/50 group-hover:shadow-[0_0_20px_rgba(193,254,114,0.1)] transition-all duration-500 max-w-[56px] group-hover:max-w-[200px] overflow-hidden cursor-pointer border-white/10">
+                    <div class="w-14 h-14 shrink-0 flex items-center justify-center">
+                      <iconify-icon icon="simple-icons:tripadvisor" class="text-2xl group-hover:text-[#c1fe72] transition-colors text-white"></iconify-icon>
+                    </div>
+                    <span class="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 whitespace-nowrap text-sm font-medium pr-5 text-white">
+                      TripAdvisor
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Animation SVG Lines -->
+              <div class="relative mt-8 h-64 pointer-events-none">
+                <svg viewBox="0 0 900 360" class="absolute inset-0 w-full h-full" fill="none">
+                  <defs>
+                    <linearGradient id="line-gradient" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#c1fe72" stop-opacity="0"></stop>
+                      <stop offset="50%" stop-color="#c1fe72" stop-opacity="0.8"></stop>
+                      <stop offset="100%" stop-color="#c1fe72" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="M450 300 C 450 200, 300 120, 150 30" stroke="url(#line-gradient)" stroke-width="1.5" stroke-linecap="round" fill="none" style="stroke-dasharray: 600; stroke-dashoffset: 600">
+                    <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+                  </path>
+                  <path d="M450 300 C 450 210, 360 130, 270 30" stroke="url(#line-gradient)" stroke-width="1.5" stroke-linecap="round" fill="none" style="stroke-dasharray: 520; stroke-dashoffset: 520">
+                    <animate attributeName="stroke-dashoffset" values="520;0;520" dur="4s" begin="0.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+                  </path>
+                  <path d="M450 300 C 450 150, 420 80, 390 30" stroke="url(#line-gradient)" stroke-width="1.5" stroke-linecap="round" fill="none" style="stroke-dasharray: 450; stroke-dashoffset: 450">
+                    <animate attributeName="stroke-dashoffset" values="450;0;450" dur="4s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+                  </path>
+                  <path d="M450 300 C 450 150, 480 80, 510 30" stroke="url(#line-gradient)" stroke-width="1.5" stroke-linecap="round" fill="none" style="stroke-dasharray: 450; stroke-dashoffset: 450">
+                    <animate attributeName="stroke-dashoffset" values="450;0;450" dur="4s" begin="0.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+                  </path>
+                  <path d="M450 300 C 450 210, 540 130, 630 30" stroke="url(#line-gradient)" stroke-width="1.5" stroke-linecap="round" fill="none" style="stroke-dasharray: 520; stroke-dashoffset: 520">
+                    <animate attributeName="stroke-dashoffset" values="520;0;520" dur="4s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+                  </path>
+                  <path d="M450 300 C 450 200, 600 120, 750 30" stroke="url(#line-gradient)" stroke-width="1.5" stroke-linecap="round" fill="none" style="stroke-dasharray: 600; stroke-dashoffset: 600">
+                    <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" begin="1s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+                  </path>
+                </svg>
+
+                <div class="absolute bottom-2 left-1/2 -translate-x-1/2">
+                  <span class="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-[#0F1216]/80 ring-1 backdrop-blur-xl shadow-[0_0_50px_rgba(193,254,114,0.15)] relative z-20 ring-white/10">
+                    <span class="font-display font-medium text-[#c1fe72] text-4xl">
+                      g
+                    </span>
+                    <span class="absolute inset-0 rounded-2xl bg-[#c1fe72]/20 blur-xl animate-pulse"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mx-auto mt-4 max-w-4xl">
+              <div class="flex items-center justify-center gap-3 flex-wrap text-sm text-white/70">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/5 bg-white/5">
+                  <iconify-icon icon="solar:routing-2-linear" class="text-[#c1fe72]"></iconify-icon>
+                  <span class="font-medium text-xs">Instant sync</span>
+                </div>
+                <div class="hidden sm:block w-16 h-px border-t border-dashed border-white/20"></div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/5 bg-white/5">
+                  <iconify-icon icon="solar:shield-check-linear" class="text-[#c1fe72]"></iconify-icon>
+                  <span class="font-medium text-xs">Secure data</span>
+                </div>
+                <div class="hidden sm:block w-16 h-px border-t border-dashed border-white/20"></div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/5 bg-white/5">
+                  <iconify-icon icon="solar:stopwatch-linear" class="text-[#c1fe72]"></iconify-icon>
+                  <span class="font-medium text-xs">Real-time</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-32 py-24 px-8 md:px-20 bg-[#161617] rounded-[40px] relative overflow-hidden text-center anim-scale-reveal">
+          <div class="bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] via-[#161617] to-[#161617] w-full h-full absolute top-0 left-0 from-gray-800/30"></div>
+          <div class="relative z-10 max-w-3xl mx-auto">
+            <p class="text-[#86868b] text-sm font-medium tracking-widest uppercase mb-8">
+              Beyond Dashboards
+            </p>
+            <h3 class="font-display text-4xl md:text-6xl font-medium leading-tight mb-8 tracking-tight text-white">
+              We don't just show data.
+              <br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#c1fe72] to-[#dcfd9f]">
+                We prescribe actions.
+              </span>
+            </h3>
+            <p class="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-normal text-gray-400">
+              In a busy hotel, raw data is noise. Guester strips away the
+              non-essential to reveal the core truth of your guest experience,
+              then guides your team on exactly how to improve it.
+            </p>
+          </div>
+        </div>
+
+        <div class="mb-32">
+          <div class="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+            <!-- Sticky Header Section -->
+            <div class="lg:w-1/3 lg:sticky lg:top-32">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-gray-500 text-xs font-medium mb-6 uppercase tracking-wider bg-gray-100/80 border-gray-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#c1fe72]"></span>
+                Platform Features
+              </div>
+              <h2 class="font-display text-4xl md:text-5xl font-medium tracking-tight text-[#1d1d1f] mb-6 leading-tight">
+                Complete visibility. Total control.
+              </h2>
+              <p class="text-lg text-[#86868b] leading-relaxed mb-8 font-normal">
+                Equip your teams with the intelligence they need to make faster,
+                data-driven decisions across every department.
+              </p>
+              <a href="#" class="group inline-flex items-center text-sm font-medium text-[#1d1d1f] hover:opacity-70 transition-opacity">
+                Explore the Platform
+                <iconify-icon icon="solar:arrow-right-linear" class="ml-2 transition-transform group-hover:translate-x-1"></iconify-icon>
+              </a>
+            </div>
+
+            <!-- Grid Section -->
+            <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Item 1: Review Analysis -->
+              <div class="group relative p-8 rounded-[32px] border hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden bg-white border-gray-100 hover:border-gray-300/60 hover:shadow-gray-200/40">
+                <!-- Big Number -->
+                <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                  <span class="text-6xl font-display font-semibold group-hover:text-gray-50 transition-colors text-gray-100">
+                    01
+                  </span>
+                </div>
+
+                <!-- Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] text-[#1d1d1f] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-[#1d1d1f] group-hover:text-white border border-transparent group-hover:border-gray-500/20">
+                  <iconify-icon icon="solar:star-fall-linear" class="text-2xl"></iconify-icon>
+                </div>
+
+                <h3 class="text-xl font-display font-medium text-[#1d1d1f] mb-3 tracking-tight">
+                  Review Aggregation
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                  Pull reviews from OTAs, Google, and TripAdvisor into a single
+                  inbox. Respond directly without switching tabs.
+                </p>
+              </div>
+
+              <!-- Item 2: AI Sentiment -->
+              <div class="group relative p-8 rounded-[32px] border hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden bg-white border-gray-100 hover:border-gray-300/60 hover:shadow-gray-200/40">
+                <!-- Big Number -->
+                <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                  <span class="text-6xl font-display font-semibold group-hover:text-gray-50 transition-colors text-gray-100">
+                    02
+                  </span>
+                </div>
+
+                <!-- Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] text-[#1d1d1f] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-[#1d1d1f] group-hover:text-white border border-transparent group-hover:border-gray-500/20">
+                  <iconify-icon icon="solar:cpu-linear" class="text-2xl"></iconify-icon>
+                </div>
+
+                <h3 class="text-xl font-display font-medium text-[#1d1d1f] mb-3 tracking-tight">
+                  AI Sentiment Detection
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                  Automatically categorize feedback by department (F&amp;B,
+                  Housekeeping, Front Desk) and score emotional sentiment.
+                </p>
+              </div>
+
+              <!-- Item 3: Competitor Benchmarking -->
+              <div class="group relative p-8 rounded-[32px] border hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden bg-white border-gray-100 hover:border-gray-300/60 hover:shadow-gray-200/40">
+                <!-- Big Number -->
+                <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                  <span class="text-6xl font-display font-semibold group-hover:text-gray-50 transition-colors text-gray-100">
+                    03
+                  </span>
+                </div>
+
+                <!-- Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] text-[#1d1d1f] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-[#1d1d1f] group-hover:text-white border border-transparent group-hover:border-gray-500/20">
+                  <iconify-icon icon="solar:chart-2-linear" class="text-2xl"></iconify-icon>
+                </div>
+
+                <h3 class="text-xl font-display font-medium text-[#1d1d1f] mb-3 tracking-tight">
+                  Competitor Pulse
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                  Monitor your compset's reviews and ratings. Know instantly if
+                  their breakfast score drops below yours.
+                </p>
+              </div>
+
+              <!-- Item 4: Automated Routing -->
+              <div class="group relative p-8 rounded-[32px] border hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden bg-white border-gray-100 hover:border-gray-300/60 hover:shadow-gray-200/40">
+                <!-- Big Number -->
+                <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                  <span class="text-6xl font-display font-semibold group-hover:text-gray-50 transition-colors text-gray-100">
+                    04
+                  </span>
+                </div>
+
+                <!-- Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] text-[#1d1d1f] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-[#1d1d1f] group-hover:text-white border border-transparent group-hover:border-gray-500/20">
+                  <iconify-icon icon="solar:siren-linear" class="text-2xl"></iconify-icon>
+                </div>
+
+                <h3 class="text-xl font-display font-medium text-[#1d1d1f] mb-3 tracking-tight">
+                  Recurring Complaint Alerts
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                  Our system flags repeating issues (e.g., "slow wifi") and
+                  creates tickets for your operations team automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workflow -->
+        <div class="mb-32">
+          <div class="flex flex-col md:flex-row gap-12 items-start">
+            <div class="md:w-1/3 sticky top-32">
+              <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-6 font-medium">
+                How it works.
+              </h2>
+              <p class="text-gray-500 mb-8 font-normal">
+                A seamless flow from listening to acting, designed specifically
+                for busy hotel operations.
+              </p>
+              <button class="bg-[#c1fe72] text-[#1d1d1f] px-6 py-3 rounded-full text-sm font-medium hover:bg-[#a5e844] transition-colors flex items-center gap-2">
+                See it in action
+                <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+              </button>
+            </div>
+
+            <div class="md:w-2/3 flex flex-col gap-6">
+              <!-- Step 1 -->
+              <div class="anim-list-item group border p-8 rounded-3xl transition-all hover:shadow-lg shadow-sm bg-white border-gray-100 hover:border-gray-300">
+                <div class="flex justify-between items-start mb-4">
+                  <div class="w-10 h-10 bg-[rgba(193,254,114,0.1)] text-[#6a9e14] rounded-full flex items-center justify-center font-display font-semibold">
+                    01
+                  </div>
+                  <iconify-icon icon="solar:ear-linear" width="24" class="group-hover:text-black transition-colors text-gray-300"></iconify-icon>
+                </div>
+                <h3 class="font-display text-2xl font-medium mb-2 tracking-tight">
+                  Collect &amp; Listen
+                </h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-normal">
+                  Guester continuously monitors all connected channels—from
+                  post-stay surveys to public OTA reviews—bringing every piece
+                  of feedback into one secure vault.
+                </p>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="anim-list-item group border p-8 rounded-3xl transition-all hover:shadow-lg bg-white border-gray-100 hover:border-gray-300" style="animation-delay: 0.1s">
+                <div class="flex justify-between items-start mb-4">
+                  <div class="w-10 h-10 bg-[rgba(193,254,114,0.1)] text-[#6a9e14] rounded-full flex items-center justify-center font-display font-semibold">
+                    02
+                  </div>
+                  <iconify-icon icon="solar:magnifer-linear" width="24" class="group-hover:text-black transition-colors text-gray-300"></iconify-icon>
+                </div>
+                <h3 class="font-display text-2xl font-medium mb-2 tracking-tight">
+                  Analyze Context
+                </h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-normal">
+                  Our hospitality-trained AI reads every comment, assigns it a
+                  sentiment score, identifies the specific department involved,
+                  and flags urgent anomalies.
+                </p>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="anim-list-item group border p-8 rounded-3xl transition-all hover:shadow-lg bg-white border-gray-100 hover:border-gray-300" style="animation-delay: 0.2s">
+                <div class="flex justify-between items-start mb-4">
+                  <div class="w-10 h-10 bg-[rgba(193,254,114,0.1)] text-[#6a9e14] rounded-full flex items-center justify-center font-display font-semibold">
+                    03
+                  </div>
+                  <iconify-icon icon="solar:rocket-2-linear" width="24" class="group-hover:text-black transition-colors text-gray-300"></iconify-icon>
+                </div>
+                <h3 class="font-display text-2xl font-medium mb-2 tracking-tight">
+                  Assign &amp; Resolve
+                </h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-normal">
+                  The insight is instantly routed to the right team member.
+                  Maintenance fixes the AC, Guest Relations apologizes, and
+                  management tracks the resolution time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing (Floating Cards) -->
+        <div class="mb-32">
+          <h2 class="text-4xl tracking-tight font-display text-center mb-12 font-medium">
+            Transparent Pricing for Hotels
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- Card 1 -->
+            <div class="pricing-card group p-12 rounded-[30px] shadow-sm relative overflow-hidden border hover:shadow-2xl transition-all duration-500 bg-white border-white hover:border-gray-200">
+              <!-- Animated Sheen Effect -->
+              <div class="absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent opacity-40 left-[-100%] group-hover:left-[200%] transition-all duration-700 ease-out z-10 pointer-events-none to-white"></div>
+
+              <!-- Hover Glow -->
+              <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0 to-blue-50/30"></div>
+
+              <div class="-mr-8 -mt-8 transition-transform duration-700 group-hover:scale-110 w-32 h-32 z-0 rounded-bl-[4rem] absolute top-0 right-0 blur-lg bg-gray-50"></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-6">
+                  <div class="p-2 rounded-lg group-hover:bg-gray-200 transition-colors duration-300 bg-gray-100">
+                    <iconify-icon icon="solar:building-linear" width="24"></iconify-icon>
+                  </div>
+                  <span class="font-medium text-sm tracking-wide uppercase text-gray-500">
+                    Boutique
+                  </span>
+                </div>
+
+                <div class="mb-8">
+                  <span class="text-5xl font-display font-medium tracking-tight">
+                    $299
+                  </span>
+                  <span class="block mt-2 text-sm font-normal text-gray-400">
+                    per property / month
+                  </span>
+                </div>
+
+                <ul class="space-y-4 mb-8">
+                  <li class="flex items-center gap-3 text-sm font-normal text-gray-600">
+                    <iconify-icon icon="solar:check-circle-linear" class="text-green-600"></iconify-icon>
+                    Unified Review Inbox
+                  </li>
+                  <li class="flex items-center gap-3 text-sm font-normal text-gray-600">
+                    <iconify-icon icon="solar:check-circle-linear" class="text-green-600"></iconify-icon>
+                    AI Sentiment Analysis
+                  </li>
+                  <li class="flex items-center gap-3 text-sm font-normal text-gray-600">
+                    <iconify-icon icon="solar:check-circle-linear" class="text-green-600"></iconify-icon>
+                    Up to 3 Competitors
+                  </li>
+                </ul>
+
+                <button class="w-full py-4 border border-[#1d1d1f] text-[#1d1d1f] rounded-full font-medium hover:bg-[#1d1d1f] transition-colors group-hover:shadow-lg hover:text-white">
+                  Start Free Trial
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="pricing-card group bg-[#1d1d1f] p-12 rounded-[30px] shadow-xl relative overflow-hidden border hover:border-[#c1fe72]/50 hover:shadow-2xl hover:shadow-[#c1fe72]/20 transition-all duration-500 text-white border-white/5">
+              <!-- Animated Sheen Effect -->
+              <div class="absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent opacity-10 left-[-100%] group-hover:left-[200%] transition-all duration-1000 ease-out z-10 pointer-events-none to-white"></div>
+
+              <!-- Ambient Glow -->
+              <div class="absolute inset-0 bg-gradient-to-br from-[#c1fe72]/0 via-[#c1fe72]/0 to-[#c1fe72]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
+
+              <div class="absolute top-0 right-0 p-3 bg-[#c1fe72] text-[#1d1d1f] rounded-bl-2xl text-xs font-semibold tracking-wider z-20 shadow-lg">
+                ENTERPRISE
+              </div>
+
+              <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-6">
+                  <div class="p-2 rounded-lg group-hover:bg-gray-700 transition-colors duration-300 bg-gray-800">
+                    <iconify-icon icon="solar:crown-star-linear" width="24" class="text-lime-500"></iconify-icon>
+                  </div>
+                  <span class="font-medium text-sm tracking-wide uppercase text-gray-400">
+                    Hotel Groups
+                  </span>
+                </div>
+
+                <div class="mb-8">
+                  <span class="text-5xl font-display font-medium tracking-tight group-hover:text-white transition-colors duration-300">
+                    Custom
+                  </span>
+                  <span class="block mt-2 text-sm font-normal text-gray-400">
+                    volume pricing available
+                  </span>
+                </div>
+
+                <ul class="space-y-4 mb-8">
+                  <li class="flex items-center gap-3 text-sm font-normal text-gray-300">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-[#c1fe72]"></iconify-icon>
+                    Multi-property Dashboards
+                  </li>
+                  <li class="flex items-center gap-3 text-sm font-normal text-gray-300">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-[#c1fe72]"></iconify-icon>
+                    Advanced API Integrations
+                  </li>
+                  <li class="flex items-center gap-3 text-sm font-normal text-gray-300">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-[#c1fe72]"></iconify-icon>
+                    Automated Issue Routing
+                  </li>
+                </ul>
+
+                <button class="w-full py-4 bg-[#c1fe72] text-[#1d1d1f] rounded-full font-medium hover:bg-[#a5e844] transition-all shadow-lg shadow-[#c1fe72]/20 group-hover:shadow-[#c1fe72]/40 group-hover:scale-[1.02] duration-300">
+                  Contact Sales
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mb-32 max-w-5xl mx-auto">
+          <h2 class="text-4xl tracking-tight font-display font-medium text-center mb-16">
+            Frequently Asked Questions
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="p-6 rounded-2xl border shadow-sm bg-white border-gray-100">
+              <h4 class="font-medium text-lg mb-2 text-[#1d1d1f]">
+                Who is Guester built for?
+              </h4>
+              <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                Guester is designed for hotel general managers, guest relations
+                teams, and operations directors who need to unify fragmented
+                feedback into actionable tasks.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl border shadow-sm bg-white border-gray-100">
+              <h4 class="font-medium text-lg mb-2 text-[#1d1d1f]">
+                What sources can Guester analyze?
+              </h4>
+              <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                We integrate with all major OTAs (Booking, Expedia), review
+                sites (Google, TripAdvisor), and internal survey tools to
+                provide a complete picture.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl border shadow-sm bg-white border-gray-100">
+              <h4 class="font-medium text-lg mb-2 text-[#1d1d1f]">
+                Does it work for multi-property groups?
+              </h4>
+              <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                Yes. Our Enterprise plan includes portfolio-level dashboards
+                allowing corporate teams to benchmark properties against each
+                other and track brand standards.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl border shadow-sm bg-white border-gray-100">
+              <h4 class="font-medium text-lg mb-2 text-[#1d1d1f]">
+                How quickly can we get started?
+              </h4>
+              <p class="text-sm text-gray-500 leading-relaxed font-normal">
+                Most properties are fully onboarded and seeing actionable data
+                within 48 hours. Our integration process requires zero downtime
+                for your existing PMS.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="md:mt-32 mt-24 pb-44">
+          <!-- Main CTA Card -->
+          <div class="relative bg-[#0F0F10] rounded-[40px] p-10 md:p-20 overflow-hidden shadow-2xl group ring-1 isolate text-white ring-white/10">
+            <!-- Ambient Background Effects -->
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay pointer-events-none"></div>
+            <div class="absolute -top-[20%] -right-[10%] w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none animate-pulse duration-1000 bg-[#c1fe72]/20"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full blur-[100px] pointer-events-none bg-[#c1fe72]/10"></div>
+
+            <!-- Content Wrapper -->
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-12">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium mb-8 backdrop-blur-md shadow-sm bg-white/10 border-white/10 text-white/90">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2"></span>
+                  </span>
+                  Start optimizing your operations today
+                </div>
+
+                <h2 class="font-display text-5xl md:text-7xl font-medium tracking-tighter leading-[0.95] mb-6 text-white">
+                  Ready to transform
+                  <br>
+                  <span class="text-transparent bg-clip-text bg-gradient-to-br from-[#1ad58e] via-[#c1fe72] to-[#9be038]">
+                    guest experience?
+                  </span>
+                </h2>
+
+                <p class="text-lg max-w-md leading-relaxed mb-10 font-normal text-gray-400">
+                  Join hundreds of top-tier hotels using Guester to turn
+                  feedback into their competitive advantage. Book a customized
+                  walkthrough.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                  <a href="#" class="group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-lg font-medium transition-all hover:scale-105 active:scale-95 shadow-lg bg-white text-black hover:bg-gray-100 shadow-white/5">
+                    Book a Demo
+                    <iconify-icon icon="solar:arrow-right-linear" class="transition-transform group-hover:translate-x-1"></iconify-icon>
+                  </a>
+                  <a href="#" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-lg font-medium border transition-colors backdrop-blur-sm text-white border-white/15 hover:bg-white/10">
+                    View Pricing
+                  </a>
+                </div>
+              </div>
+
+              <!-- Abstract Visual Element -->
+              <div class="hidden md:block relative perspective-midrange">
+                <div class="group-hover:rotate-3 group-hover:scale-105 transition-all duration-700 ease-out flex flex-col overflow-hidden text-center bg-gradient-to-tr w-72 h-72 rounded-3xl px-8 py-8 relative shadow-2xl backdrop-blur-xl rotate-6 items-center justify-center from-white/0 via-white/10 to-white/0" style="position: relative; --border-gradient: linear-gradient(45deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0)); --border-radius-before: 24px">
+                  <div class="bg-gradient-to-t from-[#c1fe72]/20 to-transparent opacity-50 absolute top-0 right-0 bottom-0 left-0"></div>
+                  <div class="w-16 h-16 rounded-2xl bg-[#1d1d1f] border flex items-center justify-center mb-6 shadow-xl relative z-10 group-hover:-translate-y-2 transition-transform duration-500 border-white/10">
+                    <iconify-icon icon="solar:play-circle-linear" class="text-[#c1fe72] text-3xl"></iconify-icon>
+                  </div>
+                  <div class="font-display font-medium text-3xl relative z-10 mb-1 tracking-tight text-white">
+                    Watch Tour
+                  </div>
+                  <div class="text-gray-500 text-xs mt-2 uppercase tracking-widest font-medium relative z-10">
+                    2 Min Video
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organized Navigation & Links -->
+          <div class="md:px-6 mt-20 pr-4 pl-4">
+            <div class="grid grid-cols-2 md:grid-cols-12 md:gap-8 border-b pb-12 gap-x-y-12 gap-y-12 border-gray-200">
+              <!-- Brand Column -->
+              <div class="col-span-2 md:col-span-4 pr-0 md:pr-12">
+                <a href="#" class="inline-block font-display font-medium text-xl tracking-tight mb-6 text-[#1d1d1f]">
+                  guester
+                </a>
+                <p class="text-sm text-gray-500 leading-relaxed mb-8 max-w-sm font-normal">
+                  The intelligent operations layer for modern hotels. Turn
+                  scattered guest feedback into clear actions.
+                </p>
+                <div class="flex gap-3">
+                  <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full text-gray-500 transition-all hover:scale-110 bg-gray-100 hover:bg-black hover:text-white">
+                    <iconify-icon icon="solar:basketball-linear"></iconify-icon>
+                  </a>
+                  <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full text-gray-500 transition-all hover:scale-110 bg-gray-100 hover:bg-black hover:text-white">
+                    <iconify-icon icon="solar:camera-linear"></iconify-icon>
+                  </a>
+                  <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full text-gray-500 transition-all hover:scale-110 bg-gray-100 hover:bg-black hover:text-white">
+                    <iconify-icon icon="solar:map-linear"></iconify-icon>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Links Column 1 -->
+              <div class="col-span-1 md:col-span-2 md:col-start-6">
+                <h4 class="font-medium text-sm mb-5 text-[#1d1d1f]">Product</h4>
+                <ul class="space-y-3 text-sm text-gray-500 font-normal">
+                  <li>
+                    <a href="#" class="transition-colors hover:text-black">
+                      Platform Overview
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" class="transition-colors hover:text-black">
+                      Review Analysis
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" class="transition-colors hover:text-black">
+                      Competitor Pulse
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Links Column 2 -->
+              <div class="col-span-1 md:col-span-2">
+                <h4 class="font-medium text-sm mb-5 text-[#1d1d1f]">Company</h4>
+                <ul class="space-y-3 text-sm text-gray-500 font-normal">
+                  <li>
+                    <a href="#" class="transition-colors hover:text-black">
+                      About Us
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" class="transition-colors hover:text-black">
+                      Careers
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" class="transition-colors hover:text-black">
+                      Contact Sales
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Newsletter Column -->
+              <div class="col-span-2 md:col-span-3">
+                <h4 class="font-medium text-sm mb-5 text-[#1d1d1f]">
+                  Hospitality Insights
+                </h4>
+                <form class="flex flex-col gap-3">
+                  <div class="relative group/input">
+                    <input type="email" placeholder="Enter your email" class="w-full border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all placeholder:text-gray-400 bg-gray-50 border-gray-200">
+                    <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-md border shadow-sm hover:scale-105 transition-all bg-white text-black border-gray-100 hover:bg-gray-50">
+                      <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </button>
+                  </div>
+                  <p class="text-xs font-normal text-gray-400">
+                    Join 2,000+ hoteliers getting our weekly data digest.
+                  </p>
+                </form>
+              </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-normal text-gray-400">
+              <p class="">
+                © 2024 Guester Technologies Inc. All rights reserved.
+              </p>
+              <div class="flex items-center gap-2 mt-4 md:mt-0 px-3 py-1.5 rounded-full border font-medium bg-green-50 text-green-700 border-green-100">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                All systems operational
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      (function() {
+        const track = document.getElementById('hero-scroll-track');
+        const flipper = document.getElementById('dashboard-flipper');
+        const content = document.getElementById('dashboard-content');
+        const title = document.getElementById('hero-title-group');
+
+        function runAnimations() {
+           const counters = content.querySelectorAll('.count-up');
+           counters.forEach(counter => {
+               const value = parseFloat(counter.getAttribute('data-value'));
+               const prefix = counter.getAttribute('data-prefix') || '';
+               const suffix = counter.getAttribute('data-suffix') || '';
+               counter.innerText = prefix + '0' + suffix;
+
+               const duration = 1200;
+               let startTimestamp = null;
+               const step = (timestamp) => {
+                 if (!startTimestamp) startTimestamp = timestamp;
+                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                 const ease = 1 - Math.pow(1 - progress, 3);
+                 const current = ease * value;
+                 const isFloat = value % 1 !== 0;
+                 const formatted = isFloat ? current.toFixed(1) : Math.floor(current);
+                 counter.innerText = prefix + formatted + suffix;
+                 if (progress < 1) {
+                   window.requestAnimationFrame(step);
+                 } else {
+                   counter.innerText = prefix + value + suffix;
+                 }
+               };
+               window.requestAnimationFrame(step);
+           });
+        }
+
+        const state1HTML = content.innerHTML;
+
+        const state2HTML = `
+          <div class="h-11 border-b border-gray-100/60 flex items-center px-4 gap-4 bg-gradient-to-r from-gray-50/80 to-white/80">
+            <div class="flex gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F57] border border-[#E0443E]/30"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E] border border-[#D89E24]/30"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#28C840] border border-[#1AAB29]/30"></div>
+            </div>
+            <div class="flex-1 flex justify-center">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/60 border border-gray-200/50 text-xs text-gray-400 font-medium shadow-sm">
+                <iconify-icon icon="solar:lock-password-linear"></iconify-icon>
+                issues.guester.io
+              </div>
+            </div>
+          </div>
+          <div class="flex h-[400px] md:h-[520px]">
+            <div class="w-16 md:w-60 border-r border-gray-100/60 bg-gray-50/40 p-4 flex flex-col gap-1 hidden md:flex">
+              <div class="flex items-center gap-3 px-2 py-3 mb-6">
+                <div class="w-8 h-8 rounded-lg bg-[#1d1d1f] flex items-center justify-center text-white shadow-lg shadow-black/20">
+                  <iconify-icon icon="solar:siren-linear"></iconify-icon>
+                </div>
+                <span class="font-medium text-sm text-gray-800 tracking-tight">Active Issues</span>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100/50 text-xs font-normal text-gray-500 transition-colors cursor-pointer">
+                  <iconify-icon icon="solar:widget-linear"></iconify-icon>
+                  Dashboard
+                </div>
+                <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white shadow-sm border border-gray-200/50 text-xs font-medium text-gray-800">
+                  <iconify-icon icon="solar:danger-triangle-linear" class="text-red-500"></iconify-icon>
+                  Recurring Complaints
+                </div>
+                <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100/50 text-xs font-normal text-gray-500 transition-colors cursor-pointer">
+                  <iconify-icon icon="solar:checklist-linear"></iconify-icon>
+                  Resolved
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 bg-white/70 p-6 md:p-10 overflow-hidden relative flex flex-col">
+              <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
+              <div class="relative z-10 mb-8">
+                 <h3 class="text-2xl font-display font-medium text-[#1d1d1f] tracking-tight">Complaint Radar</h3>
+                 <p class="text-xs text-gray-500 mt-1 font-normal">AI identified trends needing attention.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 relative z-10 h-full">
+                 <div class="col-span-1 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between group hover:border-red-200 transition-colors">
+                    <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold text-red-400">High Priority</div>
+                    <div class="text-xl font-display font-medium text-[#1d1d1f] mt-4 mb-2">Slow Check-in</div>
+                    <div class="text-sm font-normal text-gray-600">Mentions spiked <span class="text-red-500">+45%</span><br><span class="text-gray-400 text-xs">Between 3PM - 5PM</span></div>
+                 </div>
+                 <div class="col-span-1 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between group hover:border-orange-200 transition-colors">
+                    <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold text-orange-400">Medium Priority</div>
+                    <div class="text-xl font-display font-medium text-[#1d1d1f] mt-4 mb-2">Pool Temperature</div>
+                    <div class="text-sm font-normal text-gray-600">Mentioned in <span class="font-medium text-black">8</span> reviews<br><span class="text-gray-400 text-xs">Last 48 hours</span></div>
+                 </div>
+                 <div class="col-span-2 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm mt-auto group hover:border-gray-300 transition-colors">
+                    <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold mb-4">Recommended Actions</div>
+                    <div class="flex gap-4">
+                       <button class="px-5 py-2.5 bg-[#1d1d1f] text-white text-xs font-medium rounded-lg shadow-lg shadow-gray-200">Alert Front Desk Manager</button>
+                       <button class="px-5 py-2.5 bg-white border border-gray-200 text-[#1d1d1f] text-xs font-medium rounded-lg hover:bg-gray-50">Create Maintenance Ticket</button>
+                    </div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        let swapped = false;
+
+        runAnimations();
+
+        function handleScroll() {
+          if (!track || !flipper) return;
+
+          const rect = track.getBoundingClientRect();
+          const viewportH = window.innerHeight;
+          const scrollDist = rect.height - viewportH;
+          const scrolled = -rect.top;
+
+          let progress = scrolled / scrollDist;
+          progress = Math.max(0, Math.min(1, progress));
+
+          if(title) {
+             title.style.opacity= Math.max(0, 1 - progress * 4);
+             title.style.transform = `translateY(${progress * -50}px) scale(${1 - progress * 0.02})`;
+             title.style.filter = `blur(${progress * 10}px)`;
+          }
+
+          // 3D Flip Logic based on scroll progress
+          const flipAngle = progress * 180;
+
+          if (flipAngle >= 90 && !swapped) {
+            content.innerHTML = state2HTML;
+            // Compensate for the container's 180deg flip so the UI isn't backwards
+            content.style.transform = 'rotateX(180deg)';
+            swapped = true;
+            runAnimations();
+          } else if (flipAngle < 90 && swapped) {
+            content.innerHTML = state1HTML;
+            content.style.transform = 'rotateX(0deg)';
+            swapped = false;
+            runAnimations();
+          }
+
+          // Apply rotation, translation, and scale to the container
+          flipper.style.transform = `translateY(${progress * 100}px) scale(${1 - progress * 0.05}) rotateX(${flipAngle}deg)`;
+
+          // Apply a realistic lighting effect during the flip
+          const lighting = flipAngle > 90
+            ? 1 - ((180 - flipAngle) / 90) * 0.3
+            : 1 - (flipAngle / 90) * 0.3;
+
+          content.style.filter = `brightness(${lighting})`;
+        }
+
+        // Attach scroll listener
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        // Initialize once on load
+        handleScroll();
+      })();
+    </script>
+  
+</body></html>
